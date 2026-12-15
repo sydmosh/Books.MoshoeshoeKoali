@@ -1,4 +1,6 @@
-import type { ItilDomainId } from '@/types/itil';
+import type { ItilDomain, ItilDomainId, ItilQuestion } from '@/types/itil';
+
+export type { ItilDomainId };
 
 export const ITIL_DOMAINS: ItilDomain[] = [
   {

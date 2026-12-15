@@ -19,8 +19,8 @@ import {
   ArrowDown,
 } from 'lucide-react';
 import { ITIL_QUESTIONS } from '@/data/itil';
-import {
-  ItilLearningPath,
+import type {
+  ItilLearningPath as ItilLearningPathType,
   ItilLearningPathLesson,
   ItilLearningPathModule,
 } from '@/data/itil-learning-paths';
@@ -65,7 +65,7 @@ function createProgressStore(key: string) {
   return { subscribe, getSnapshot, getServerSnapshot, set };
 }
 
-export default function ItilLearningPath({ path }: { path: ItilLearningPath }) {
+export default function ItilLearningPath({ path }: { path: ItilLearningPathType }) {
   const storageKey = `itil-lp-${path.domainId}`;
   const flat = useMemo<FlatLesson[]>(() => {
     const out: FlatLesson[] = [];
@@ -235,10 +235,10 @@ export default function ItilLearningPath({ path }: { path: ItilLearningPath }) {
               {current.lesson.summary}
             </p>
 
-            {current.keyPoints.length > 0 && (
+            {current.lesson.keyPoints.length > 0 && (
               <Section icon={Target} title="Key Points" accent="emerald">
                 <ul className="space-y-2.5">
-                  {current.keyPoints.map((kp, i) => (
+                  {current.lesson.keyPoints.map((kp, i) => (
                     <li key={i} className="flex gap-3 text-sm text-slate-700 dark:text-slate-300">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                       <span className="leading-relaxed">{kp}</span>
@@ -248,10 +248,10 @@ export default function ItilLearningPath({ path }: { path: ItilLearningPath }) {
               </Section>
             )}
 
-            {current.terminology && current.terminology.length > 0 && (
+            {current.lesson.terminology && current.lesson.terminology.length > 0 && (
               <Section icon={Library} title="ITIL Terminology" accent="teal">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {current.terminology.map(t => (
+                  {current.lesson.terminology.map(t => (
                     <div
                       key={t.term}
                       className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
@@ -266,10 +266,10 @@ export default function ItilLearningPath({ path }: { path: ItilLearningPath }) {
               </Section>
             )}
 
-            {current.examTips && current.examTips.length > 0 && (
+            {current.lesson.examTips && current.lesson.examTips.length > 0 && (
               <Section icon={Lightbulb} title="Exam Tips" accent="amber">
                 <ul className="space-y-2.5">
-                  {current.examTips.map((tip, i) => (
+                  {current.lesson.examTips.map((tip, i) => (
                     <li key={i} className="flex gap-2.5 text-sm text-slate-700 dark:text-slate-300">
                       <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                       <span className="leading-relaxed">{tip}</span>
@@ -279,10 +279,10 @@ export default function ItilLearningPath({ path }: { path: ItilLearningPath }) {
               </Section>
             )}
 
-            {current.references && current.references.length > 0 && (
+            {current.lesson.references && current.lesson.references.length > 0 && (
               <Section icon={FileText} title="References" accent="slate">
                 <ul className="space-y-1.5">
-                  {current.references.map(ref => (
+                  {current.lesson.references.map(ref => (
                     <li
                       key={ref}
                       className="text-xs text-slate-500 dark:text-slate-400"
@@ -294,8 +294,8 @@ export default function ItilLearningPath({ path }: { path: ItilLearningPath }) {
               </Section>
             )}
 
-            {current.checkpointQuestionId && (
-              <ItilCheckpoint questionId={current.checkpointQuestionId} />
+            {current.lesson.checkpointQuestionId && (
+              <ItilCheckpoint questionId={current.lesson.checkpointQuestionId} />
             )}
 
             <div className="mt-8 flex flex-col gap-3 border-t border-slate-200 pt-6 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">

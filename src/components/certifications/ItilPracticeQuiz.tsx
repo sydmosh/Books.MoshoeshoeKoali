@@ -293,7 +293,7 @@ function QuizResult({
 
   const wrong = state.order
     .map((q, i) => ({ q, i }))
-    .filter(({ i }) => state.answers[i] !== q.correctIndex);
+    .filter(({ q, i }) => state.answers[i] !== q.correctIndex);
 
   return (
     <div className="space-y-5">
