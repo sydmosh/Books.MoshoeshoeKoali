@@ -36,6 +36,7 @@ export interface UserProfile {
   displayName: string;
   photoURL?: string;
   role: 'admin' | 'reader';
+  educationRole?: 'student' | 'teacher' | 'admin';
   createdAt: Date;
   readingStreak: number;
   lastReadingDate?: Date;
@@ -212,3 +213,13 @@ export interface Solution {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export * from './chemistry';
+export * from './physics';
+export * from './physics-lab';
+export * from './mathematics';
+export * from './biology';
+export * from './biology-lab';
+export * from './itil';
+
+

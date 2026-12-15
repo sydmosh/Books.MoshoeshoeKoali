@@ -1,0 +1,64 @@
+'use client';
+
+import { useState } from 'react';
+import { getAllEquipment } from '@/lib/physics-db';
+import { EquipmentItem } from '@/types/physics-lab';
+import { Wrench, ShieldAlert, Info } from 'lucide-react';
+
+export default function PhysicsEquipmentLibrary() {
+  const equipment = getAllEquipment();
+  const [selected, setSelected] = useState<EquipmentItem | null>(null);
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="lg:col-span-1">
+        <div className="space-y-2">
+          {equipment.map((e) => (
+            <button
+              key={e.id}
+              onClick={() => setSelected(e)}
+              className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left text-sm transition-all ${
+                selected?.id === e.id
+                  ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30'
+                  : 'border-slate-200 hover:border-blue-400 dark:border-slate-700'
+              }`}
+            >
+              <Wrench className="h-4 w-4 text-blue-500" />
+              <span className="font-semibold text-slate-800 dark:text-slate-200">{e.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="lg:col-span-2">
+        {selected ? (
+          <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center gap-3">
+              <div className="rounded-2xl bg-blue-600/10 p-3 text-blue-600 dark:text-blue-400"><Wrench className="h-6 w-6" /></div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{selected.name}</h3>
+                <p className="text-xs text-slate-500">Unit: {selected.unit}</p>
+              </div>
+            </div>
+            <p className="flex gap-2 text-sm text-slate-700 dark:text-slate-300"><Info className="h-4 w-4 shrink-0 text-slate-400" />{selected.description}</p>
+            <div className="rounded-xl bg-slate-100 p-3 text-sm dark:bg-slate-800">
+              <div className="font-semibold text-slate-800 dark:text-slate-200">Function</div>
+              <p className="text-slate-600 dark:text-slate-300">{selected.function}</p>
+            </div>
+            <div className="rounded-xl bg-slate-100 p-3 text-sm dark:bg-slate-800">
+              <div className="font-semibold text-slate-800 dark:text-slate-200">Correct use</div>
+              <p className="text-slate-600 dark:text-slate-300">{selected.correctUsage}</p>
+            </div>
+            <div className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+              <ShieldAlert className="h-4 w-4 shrink-0" />
+              <span><span className="font-semibold">Safety:</span> {selected.safetyInformation}</span>
+            </div>
+          </div>
+        ) : (
+          <div className="flex h-full items-center justify-center rounded-3xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-400 dark:border-slate-700">
+            Select an item to view its details, function and safety information.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

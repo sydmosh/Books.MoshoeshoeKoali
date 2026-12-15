@@ -12,6 +12,8 @@ import { accountingPastPaper2023P2 } from './accounting-past-paper-2023-p2';
 import { accountingPastPaper2024P1 } from './accounting-past-paper-2024-p1';
 import { accountingPastPaper2025P1 } from './accounting-past-paper-2025-p1';
 import { accountingPastPaper2025P2 } from './accounting-past-paper-2025-p2';
+import { accountingPastPaper2025ONP1 } from './accounting-past-paper-2025-o-n-p1';
+import { accountingPastPaper2025ONP2 } from './accounting-past-paper-2025-o-n-p2';
 
 export interface Question {
   id: string;
@@ -43,6 +45,8 @@ export interface Booklet {
   subtitle: string;
   description: string;
   totalMarks: number;
+  /** Optional custom destination (e.g. a bespoke exam-paper page) */
+  href?: string;
   /** Categorises the resource so the UI can apply distinct badges/sections */
   type?: 'tutorial' | 'practice' | 'past-paper';
   /** Optional year for past papers (e.g. 2023) */
@@ -71,6 +75,8 @@ export const accountingPastPapers: Booklet[] = [
   { ...accountingPastPaper2024P1, type: 'past-paper' as const, year: 2024 },
   { ...accountingPastPaper2025P1, type: 'past-paper' as const, year: 2025 },
   { ...accountingPastPaper2025P2, type: 'past-paper' as const, year: 2025 },
+  { ...accountingPastPaper2025ONP1, type: 'past-paper' as const, year: 2025 },
+  { ...accountingPastPaper2025ONP2, type: 'past-paper' as const, year: 2025 },
 ];
 
 export const subjects: Subject[] = [

@@ -72,7 +72,7 @@ function BookletRow({ booklet, subject }: { booklet: Booklet; subject: Subject }
   const isPastPaper = booklet.type === 'past-paper';
 
   return (
-    <Link href={`/books/math-booklets/${booklet.id}`}>
+    <Link href={booklet.href ?? `/books/math-booklets/${booklet.id}`}>
       <div className={cn(
         'group flex items-center justify-between rounded-xl border p-4 transition-all hover:shadow-md',
         isPastPaper
@@ -121,7 +121,7 @@ function FeaturedPastPaperCard({ booklet }: { booklet: Booklet }) {
 
   return (
     <motion.div variants={itemVariants}>
-      <Link href={`/books/math-booklets/${booklet.id}`}>
+      <Link href={booklet.href ?? `/books/math-booklets/${booklet.id}`}>
         <div className="group relative overflow-hidden rounded-2xl border border-rose-200 bg-white p-6 shadow-sm transition-all hover:border-rose-400 hover:shadow-xl dark:border-rose-900/60 dark:bg-gray-900">
           <div className="absolute left-0 top-0 h-full w-2 bg-gradient-to-b from-rose-500 via-pink-500 to-rose-600" />
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
